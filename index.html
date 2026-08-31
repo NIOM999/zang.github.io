@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZANG ZIYUE | PORTFOLIO</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Noto+Serif+SC:wght@200;300;400&display=swap');
+
+        :root {
+            --bg: #ffffff;
+            --text: #111;
+            --accent: #888;
+            --night-bg: #050505;
+            --soft-gray: #f8f8f8;
+        }
+
+        /* 全局平滑滚动 */
+        html { scroll-behavior: smooth; }
+
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; background: var(--bg); color: var(--text); 
+            font-family: "Hiragino Mincho ProN", "Noto Serif SC", "Songti SC", serif; 
+            line-height: 1.6; -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- 导航栏样式 --- */
+        nav { 
+            position: fixed; 
+            top: 0; 
+            left: 0;
+            width: 100%; 
+            padding: 40px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: flex-start;
+            z-index: 1000; 
+            mix-blend-mode: difference; 
+            color: white;
+        }
+
+        .nav-name {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-decoration: none;
+            color: inherit;
+            font-weight: 300;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 60px;
+        }
+
+        /* Project 下拉菜单容器 */
+        .menu-item {
+            position: relative;
+        }
+
+        .menu-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding-bottom: 10px;
+            display: block;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .menu-item:hover .menu-label {
+            opacity: 1;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: right;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .menu-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown li {
+            margin-bottom: 15px;
+        }
+
+        .dropdown a {
+            text-decoration: none;
+            color: inherit;
+            font-size: 10px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .dropdown a:hover {
+            opacity: 1;
+        }
+
+        /* Work 标签链接 */
+        .nav-work {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: inherit;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .nav-work:hover {
+            opacity: 1;
+        }
+
+        /* --- 原有内容样式保持不变 --- */
+        .page-text {
+            height: 100vh; display: flex; flex-direction: column; 
+            justify-content: center; align-items: flex-start; 
+            padding: 0 12%; background: var(--bg);
+        }
+        
+        .statement-title { font-size: 1.1rem; font-weight: 300; margin-bottom: 40px; letter-spacing: 3px; }
+        .project-year { font-size: 0.7rem; color: var(--accent); margin-left: 10px; font-family: 'Cormorant Garamond', serif; letter-spacing: 1px; }
+
+        .statement-zh { font-size: 11px; line-height: 2.4; color: #333; letter-spacing: 0.1rem; max-width: 600px; margin-bottom: 25px; }
+        .statement-en { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--accent); font-size: 14px; line-height: 2; max-width: 650px; }
+
+        .cover, .back-cover {
+            height: 100vh; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; text-align: center;
+        }
+        .cover h1 { 
+            font-size: 3.5rem; font-weight: 200; letter-spacing: 15px; margin: 20px 0; 
+            text-indent: 15px;
+        }
+        .v-line { width: 1px; height: 100px; background: var(--text); margin: 30px 0; }
+        .cover p, .back-cover p { font-size: 0.75rem; color: var(--accent); letter-spacing: 5px; text-transform: uppercase; }
+
+        .category-divider {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+        .divider-line { width: 0.5px; height: 160px; background: #000; margin-bottom: 60px; opacity: 0.4; }
+        .divider-title { 
+            font-family: 'Cormorant Garamond', serif; 
+            font-size: 4rem; font-weight: 300; 
+            font-style: italic; letter-spacing: 0.2rem; margin: 0; line-height: 1; 
+        }
+        .divider-subtitle { font-size: 0.8rem; font-weight: 300; color: var(--accent); letter-spacing: 1.2rem; text-indent: 1.2rem; margin-top: 50px; opacity: 0.8; }
+
+        .project-wrap { margin-bottom: 100px; }
+        .page { min-height: 100vh; padding: 100px 6% 80px 6%; display: flex; flex-direction: column; justify-content: center; }
+
+        .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 30px; margin-bottom: 40px; }
+        .col-12 { grid-column: span 12; }
+        .col-8 { grid-column: span 8; }
+        .col-6 { grid-column: span 6; }
+        .col-4 { grid-column: span 4; }
+        .col-3 { grid-column: span 3; }
+
+        .img-crop-box { width: 100%; aspect-ratio: 2.1 / 1; overflow: hidden; background: #fdfdfd; }
+        .img-crop-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .align-right-flex { display: flex; justify-content: flex-end; gap: 30px; align-items: flex-end; margin-top: 30px; }
+        .short-side-equal { height: 400px; width: auto; display: block; }
+
+        img { width: 100%; height: auto; display: block; }
+        .view-caption { font-size: 9px; color: var(--accent); margin-top: 10px; letter-spacing: 1px; text-transform: uppercase; }
+
+        .night-voyage { background: var(--night-bg); color: #eee; }
+        .night-voyage .v-line { background: #eee; }
+        .night-voyage.page-text { background: var(--night-bg); }
+        .night-bottom-block { display: flex; gap: 30px; align-items: stretch; height: 50vh; margin-top: -10px; }
+        .night-bottom-block .side-vertical { flex: 2; }
+        .night-bottom-block .center-horizontal { flex: 5; }
+        .night-bottom-block img { width: 100%; height: 100%; object-fit: cover; }
+        .ratio-3-2 { aspect-ratio: 3 / 2; overflow: hidden; }
+        .ratio-3-2 img { width: 100%; height: 100%; object-fit: cover; }
+
+        .waterfall-container { column-count: 3; column-gap: 30px; width: 100%; }
+        .waterfall-item { break-inside: avoid; margin-bottom: 30px; }
+        .copyright { font-size: 8px; color: #bbb; letter-spacing: 1px; margin-top: 40px; font-family: 'Cormorant Garamond', serif; }
+
+        @media (max-width: 768px) {
+            nav { padding: 20px 5%; }
+            .nav-menu { gap: 30px; }
+            .grid { grid-template-columns: 1fr; gap: 15px; }
+            .col-3, .col-4, .col-6, .col-8 { grid-column: span 12; }
+            .align-right-flex { flex-direction: column; align-items: stretch; }
+            .short-side-equal { height: auto; width: 100%; }
+            .night-bottom-block { flex-direction: column; height: auto; }
+            .waterfall-container { column-count: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#" class="nav-name">臧子悦 ZANG ZIYUE</a>
+    <div class="nav-menu">
+        <div class="menu-item">
+            <span class="menu-label">Project</span>
+            <ul class="dropdown">
+                <li><a href="#intro-wangxing">2024 / 忘形</a></li>
+                <li><a href="#intro-square">2022 / 希望の広场</a></li>
+                <li><a href="#intro-bond">2021 / BOND</a></li>
+                <li><a href="#intro-night">2021 / We Sail Through Endless Night</a></li>
+            </ul>
+        </div>
+        <a href="#work-section" class="nav-work">Work</a>
+    </div>
+</nav>
+
+<section class="cover">
+    <p>Photography Portfolio</p>
+    <h1>臧子悦</h1>
+    <div class="v-line"></div>
+    <p>2021 — 2025</p>
+</section>
+
+<section class="page-text">
+    <div class="statement-title">
+        臧子悦 ZANG ZIYUE <span class="project-year">(b.1997)</span><br>
+        <span style="font-size: 0.7rem; color: var(--accent); letter-spacing: 2px;">Photographer / Visual Artist</span>
+    </div>
+    <div class="statement-zh">
+        毕业于京都艺术大学美术工艺学科。我的创作以影像为媒介围绕当代社会景观展开。通过观察城市环境与个体存在之间的微妙张力，试图捕捉那些在加速的都市步调中，退回内心寂静处的瞬间。
+    </div>
+    <div class="statement-en">
+        My practice utilizes photography as a medium to observe the delicate tension between contemporary social landscapes and individual existence. I seek to capture those moments where one retreats into inner silence amidst the accelerating pace of the modern metropolis.
+    </div>
+</section>
+
+<section class="category-divider" id="projects-anchor">
+    <div class="divider-line"></div>
+    <h2 class="divider-title">Project</h2>
+    <div class="divider-subtitle">艺术创作</div>
+</section>
+
+<section class="page-text" id="intro-wangxing">
+    <div class="statement-title">PROJECT / 忘形 <span class="project-year">(2024 — PRESENT)</span></div>
+    <div class="statement-zh">
+        观测城镇化边缘的静滞乡村。<br>
+        当秩序随人口流失而松动，物与人在此陷入一种无目的的交织。<br>
+        镜头退回这些荒废的间隙，捕捉本心在松弛中的显现。
+    </div>
+    <div class="statement-en">
+        Observing the stasis of rural fringes. As order loosens with the exodus, objects and presence drift into unhurried entanglement. Retreating into these gaps to capture the authentic self.
+    </div>
+</section>
+
+<div class="project-wrap">
+    <section class="page" style="background: var(--soft-gray); min-height: 80vh;">
+        <div class="grid">
+            <div class="col-12" style="text-align: center;">
+                <span class="view-caption">EXHIBITION VIEW</span>
+                <img src="P5-10.jpg" style="max-width: 90%; margin: 40px auto 0 auto;">
+            </div>
+        </div>
+    </section>
+    <section class="page">
+        <div class="grid">
+            <div class="col-8"><img src="P4-1.jpg"></div>
+            <div class="col-4" style="margin-top: 40px;"><img src="P4-2.jpg"></div>
+            <div class="col-4"><img src="P4-3.jpg"></div>
+            <div class="col-4"><img src="P4-4.jpg"></div>
+            <div class="col-4"><img src="P5-5.jpg"></div>
+            <div class="col-3"><img src="P5-6.jpg"></div>
+            <div class="col-3"><img src="P5-7.jpg"></div>
+        </div>
+        <div class="align-right-flex">
+            <img src="P5-8.jpg" class="short-side-equal">
+            <img src="P5-9.jpg" class="short-side-equal">
+        </div>
+    </section>
+</div>
+
+<section class="page-text" id="intro-square">
+    <div class="statement-title">PROJECT / 希望の広场 <span class="project-year">(2022 — 2023)</span></div>
+    <div class="statement-zh">
+        审视集体主义秩序的物化空间。<br>
+        在宏大的广场结构中，个体存在被高度压缩，显得既肃穆又脆弱。<br>
+        我记录这些庞大景观中，那些被理性遗漏的静默瞬间。
+    </div>
+    <div class="statement-en">
+        An audit of collective order within physical space. The individual, compressed by monumental structures, appears both solemn and fragile. Recording the silent lapses missed by rational design.
+    </div>
+</section>
+
+<div class="project-wrap">
+    <section class="page">
+        <div class="grid">
+            <div class="col-6"><img src="P3-1.jpg"></div>
+            <div class="col-6"><img src="P3-2.jpg"></div>
+            <div class="col-4"><img src="P3-3.jpg"></div>
+            <div class="col-4"><img src="P3-4.jpg"></div>
+            <div class="col-4"><img src="P3-5.jpg"></div>
+            <div class="col-6"><img src="P3-6.jpg"></div>
+            <div class="col-6"><img src="P3-7.jpg"></div>
+        </div>
+    </section>
+</div>
+
+<section class="page-text" id="intro-bond">
+    <div class="statement-title">PROJECT / BOND <span class="project-year">(2021 — 2022)</span></div>
+    <div class="statement-zh">
+        寻找现代城市硬壳下的心理映射。<br>
+        在冰冷的建筑几何与逻辑中，提取那些连接记忆与现实的隐形线条。<br>
+        这是物与人之间，一种秘而不宣的契约。
+    </div>
+    <div class="statement-en">
+        Psychological mappings beneath the urban crust. Extracting invisible threads from rigid geometry and logic. A silent covenant between object and observer.
+    </div>
+</section>
+
+<div class="project-wrap">
+    <section class="page">
+        <div class="grid">
+            <div class="col-12"><img src="P2-1.jpg"></div>
+            <div class="col-12"><div class="img-crop-box"><img src="P2-2.jpg"></div></div>
+            <div class="col-12"><img src="P2-9.jpg"></div>
+            <div class="col-6"><div class="img-crop-box"><img src="P2-3.jpg"></div></div>
+            <div class="col-6"><div class="img-crop-box"><img src="P2-4.jpg"></div></div>
+            <div class="col-6"><div class="img-crop-box"><img src="P2-5.jpg"></div></div>
+            <div class="col-6"><div class="img-crop-box"><img src="P2-6.jpg"></div></div>
+            <div class="col-6"><div class="img-crop-box"><img src="P2-7.jpg"></div></div>
+            <div class="col-6"><div class="img-crop-box"><img src="P2-8.jpg"></div></div>
+        </div>
+    </section>
+</div>
+
+<section class="page-text night-voyage" id="intro-night">
+    <div class="statement-title">PROJECT / We Sail Through Endless Night <span class="project-year">(2021)</span></div>
+    <div class="statement-zh">
+        黑暗是最高效的过滤器。<br>
+        当社会景观沉入夜色，城市化作一片抽象且深邃的海洋。<br>
+        影像化作孤舟，开启一场通往内心深处的心理航行。
+    </div>
+    <div class="statement-en">
+        Darkness as the ultimate filter. As the social landscape submerges, the city becomes a profound, abstract ocean. Imagery as a lone vessel on a psychological voyage.
+    </div>
+</section>
+
+<div class="project-wrap night-voyage">
+    <section class="page">
+        <div class="grid">
+            <div class="col-4 ratio-3-2"><img src="P1-1.jpg"></div>
+            <div class="col-4 ratio-3-2"><img src="P1-2.jpg"></div>
+            <div class="col-4 ratio-3-2"><img src="P1-3.jpg"></div>
+            <div class="col-4 ratio-3-2"><img src="P1-4.jpg"></div>
+            <div class="col-4 ratio-3-2"><img src="P1-5.jpg"></div>
+            <div class="col-4 ratio-3-2"><img src="P1-7.jpg"></div>
+        </div>
+        <div class="night-bottom-block">
+            <div class="side-vertical"><img src="P1-8.jpg"></div>
+            <div class="center-horizontal"><img src="P1-6.jpg"></div>
+            <div class="side-vertical"><img src="P1-9.jpg"></div>
+        </div>
+    </section>
+</div>
+
+<section class="category-divider" id="work-section">
+    <div class="divider-line"></div>
+    <h2 class="divider-title">Work</h2>
+    <div class="divider-subtitle">商业样片</div>
+</section>
+
+<div class="project-wrap">
+    <section class="page">
+        <div class="statement-title" style="margin-bottom: 50px;">
+            PORTRAIT / SELECTED WORKS <span class="project-year">(2023 — 2025)</span><br>
+            <span style="font-size: 0.75rem; color: var(--accent); letter-spacing: 1px;">2023至2025年为日本多家写真工作室拍摄样张选集</span>
+        </div>
+        <div class="waterfall-container">
+            <div class="waterfall-item"><img src="W (1).jpg"></div>
+            <div class="waterfall-item"><img src="W (11).jpg"></div>
+            <div class="waterfall-item"><img src="W (4).jpg"></div>
+            <div class="waterfall-item"><img src="W (14).jpg"></div>
+            <div class="waterfall-item"><img src="W (2).jpg"></div>
+            <div class="waterfall-item"><img src="W (12).jpg"></div>
+            <div class="waterfall-item"><img src="W (7).jpg"></div>
+            <div class="waterfall-item"><img src="W (17).jpg"></div>
+            <div class="waterfall-item"><img src="W (3).jpg"></div>
+            <div class="waterfall-item"><img src="W (13).jpg"></div>
+            <div class="waterfall-item"><img src="W (6).jpg"></div>
+            <div class="waterfall-item"><img src="W (16).jpg"></div>
+            <div class="waterfall-item"><img src="W (5).jpg"></div>
+            <div class="waterfall-item"><img src="W (15).jpg"></div>
+            <div class="waterfall-item"><img src="W (8).jpg"></div>
+            <div class="waterfall-item"><img src="W (18).jpg"></div>
+            <div class="waterfall-item"><img src="W (9).jpg"></div>
+            <div class="waterfall-item"><img src="W (10).jpg"></div>
+        </div>
+    </section>
+</div>
+
+<section class="back-cover">
+    <div class="v-line"></div>
+    <h1 style="font-size: 1.5rem; letter-spacing: 10px;">END</h1>
+    <p style="margin-top: 20px;">ZANG ZIYUE PHOTOGRAPHY</p>
+    <div class="copyright">© 2021-2025 ZANG ZIYUE. ALL RIGHTS RESERVED.</div>
+</section>
+
+</body>
+</html>
